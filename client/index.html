@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowForge — Visual Workflow Automation</title>
+  <meta name="description" content="Design, connect, and execute multi-step automation pipelines from your browser with FlowForge's visual workflow builder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>⚡</text></svg>">
+</head>
+<body>
+  <div id="app">
+
+    <header id="toolbar" class="toolbar">
+      <div class="toolbar-left">
+        <span class="toolbar-logo">⚡ FlowForge</span>
+        <div class="toolbar-separator"></div>
+        <input type="text" id="workflow-name-input" class="workflow-name-input" placeholder="Untitled Workflow" spellcheck="false">
+      </div>
+      <div class="toolbar-center">
+        <button id="btn-new-workflow" class="toolbar-btn" title="New Workflow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>New</span>
+        </button>
+        <button id="btn-save-workflow" class="toolbar-btn toolbar-btn--primary" title="Save Workflow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 16H3a2 2 0 01-2-2V2a2 2 0 012-2h8l4 4v10a2 2 0 01-2 2z" stroke="currentColor" stroke-width="1.5"/><path d="M11 16v-5H5v5M5 0v4h5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Save</span>
+        </button>
+        <button id="btn-execute-workflow" class="toolbar-btn toolbar-btn--execute" title="Execute Workflow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2l10 6-10 6V2z" fill="currentColor"/></svg>
+          <span>Execute</span>
+        </button>
+        <div class="toolbar-separator"></div>
+        <button id="btn-open-workflows" class="toolbar-btn" title="Open Workflow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h5l2 2h5v8H2V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>Open</span>
+        </button>
+      </div>
+      <div class="toolbar-right">
+        <span id="connection-status" class="connection-badge connection-badge--disconnected">Disconnected</span>
+      </div>
+    </header>
+
+    <div id="workspace" class="workspace">
+
+      <aside id="node-palette" class="panel panel--palette">
+        <h2 class="panel-heading">Nodes</h2>
+        <div id="palette-nodes" class="palette-nodes"></div>
+      </aside>
+
+      <main id="canvas-container" class="canvas-container">
+        <svg id="edge-layer" class="edge-layer"></svg>
+        <div id="canvas" class="canvas"></div>
+      </main>
+
+      <aside id="config-panel" class="panel panel--config panel--hidden">
+        <div class="panel-header">
+          <h2 id="config-panel-title" class="panel-heading">Configure Node</h2>
+          <button id="btn-close-config" class="panel-close-btn" title="Close">&times;</button>
+        </div>
+        <div id="config-panel-body" class="config-body"></div>
+        <div class="config-footer">
+          <button id="btn-delete-node" class="btn btn--danger">Delete Node</button>
+        </div>
+      </aside>
+
+    </div>
+
+    <div id="execution-panel" class="panel panel--execution panel--collapsed">
+      <div id="execution-panel-header" class="execution-panel-header">
+        <h2 class="panel-heading">Execution Log</h2>
+        <button id="btn-toggle-execution" class="panel-toggle-btn">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 8l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="execution-log" class="execution-log"></div>
+    </div>
+
+    <div id="workflow-list-modal" class="modal-overlay modal--hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Saved Workflows</h2>
+          <button id="btn-close-modal" class="panel-close-btn">&times;</button>
+        </div>
+        <div id="workflow-list-body" class="modal-body"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

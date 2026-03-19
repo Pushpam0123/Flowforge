@@ -1,0 +1,19 @@
+{
+  "name": "flowforge",
+  "version": "1.0.0",
+  "description": "Visual workflow automation engine — design, connect, and execute multi-step pipelines from your browser",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "test": "cd server && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "keywords": ["workflow", "automation", "visual", "drag-and-drop", "pipeline"],
+  "license": "MIT"
+}
